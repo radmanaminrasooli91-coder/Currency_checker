@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نرخ ارز</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="top">
+        <h1 data-i18n="title">نرخ ارز</h1>
+        <button id="lang" type="button">English</button>
+      </div>
+      <p id="updated" class="muted"></p>
+    </header>
+
+    <section class="converter" aria-labelledby="title">
+      <div class="field amount">
+        <label for="amount" data-i18n="amount">مبلغ</label>
+        <input id="amount" type="text" inputmode="decimal" value="100" autocomplete="off" dir="ltr">
+      </div>
+
+      <div class="field">
+        <label for="from" data-i18n="from">از</label>
+        <select id="from"></select>
+      </div>
+
+      <button id="swap" type="button" data-i18n-aria="swap" aria-label="جابه‌جایی">⇄</button>
+
+      <div class="field">
+        <label for="to" data-i18n="to">به</label>
+        <select id="to"></select>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <p id="result-label" class="muted"></p>
+        <p id="result-value"></p>
+        <p id="result-rate" class="muted"></p>
+        <p id="result-toman" class="muted" hidden></p>
+      </div>
+
+      <p id="irr-note" class="note" hidden></p>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section class="rates">
+      <div class="table-head">
+        <h2 id="table-title"></h2>
+        <input id="filter" type="search" data-i18n-ph="search" data-i18n-aria="search">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th data-i18n="currency">ارز</th><th class="num" id="rate-col"></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    {% if donation_url %}
+    <aside class="donate" aria-labelledby="donate-title">
+      <div>
+        <h2 id="donate-title" data-i18n="donateTitle">حمایت از این سایت</h2>
+        <p class="muted" data-i18n="donateText">اگر این سایت برایتان مفید بود، می‌توانید با یک کمک مالی از ادامهٔ کار آن حمایت کنید.</p>
+      </div>
+      <a class="donate-btn" href="{{ donation_url }}" target="_blank" rel="noopener noreferrer" data-i18n="donateBtn">حمایت مالی</a>
+    </aside>
+    {% endif %}
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
