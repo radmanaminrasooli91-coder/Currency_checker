@@ -7,7 +7,17 @@ import requests
 from flask import Flask, jsonify, render_template
 
 app = Flask(__name__)
+from flask import Flask
 
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "Application is running!"
+
+@app.route("/health")
+def health():
+    return {"status": "ok"}, 200
 # Paste your payment/donation link here,
 # or set the DONATION_URL environment variable.
 DONATION_URL = os.environ.get("DONATION_URL", "")
