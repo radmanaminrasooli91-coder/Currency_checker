@@ -9,12 +9,6 @@ from flask import Flask, jsonify, render_template
 app = Flask(__name__)
 from flask import Flask
 
-app = Flask(__name__)
-
-@app.route("/")
-def home():
-    return "Application is running!"
-
 @app.route("/health")
 def health():
     return {"status": "ok"}, 200
